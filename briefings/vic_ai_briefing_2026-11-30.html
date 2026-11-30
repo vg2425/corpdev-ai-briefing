@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victoria's AI &amp; Tech Briefing — November 30 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #17171a;
+    --surface-2: #1f1f24;
+    --border: #2a2a30;
+    --text: #e8e8ea;
+    --muted: #9a9aa5;
+    --purple: #7c6df5;
+    --blue: #4fc3f7;
+    --amber: #ffb74d;
+    --green: #66d19e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, #1b1730 0%, #17171a 60%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 26px 30px;
+    margin-bottom: 22px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 10px 2px rgba(124,109,245,0.8);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .backlink {
+    color: var(--blue);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .backlink:hover { color: var(--purple); border-color: var(--purple); }
+  h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Focus bar */
+  .focus {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 26px;
+  }
+  .focus .tag { font-size: 12px; }
+  .focus-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; align-self: center; margin-right: 4px;
+  }
+
+  .section-title {
+    font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin: 34px 0 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--purple); }
+  .card-head { display: flex; align-items: flex-start; gap: 12px; }
+  .rank {
+    font-size: 20px; font-weight: 800; color: var(--purple);
+    line-height: 1.2; min-width: 30px;
+  }
+  .card-body { flex: 1; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .tag.models { color: #b9adf9; border-color: #3a3468; background: #211d3a; }
+  .tag.infra { color: #7fd6f9; border-color: #24485a; background: #102731; }
+  .tag.agents { color: #8ee6b6; border-color: #24503c; background: #10281d; }
+  .tag.policy { color: #f5c78a; border-color: #5a4524; background: #2a2010; }
+  .tag.markets { color: #f59ab0; border-color: #5a2436; background: #2a1018; }
+  .signal {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+    color: var(--amber); background: #2a2010; border: 1px solid #5a4524;
+  }
+  .srccount { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .headline { font-size: 18px; font-weight: 700; margin: 2px 0 8px; letter-spacing: -0.01em; }
+  .tldr { color: var(--text); margin: 0 0 10px; }
+  .toggle {
+    color: var(--blue); font-size: 13px; font-weight: 600; cursor: pointer;
+    user-select: none; display: inline-block; margin-bottom: 2px;
+  }
+  .toggle:hover { color: var(--purple); }
+  .detail { display: none; margin-top: 10px; }
+  .detail.open { display: block; }
+  .detail p { margin: 0 0 10px; color: #cfcfd6; font-size: 14px; }
+  .why {
+    border-left: 3px solid var(--purple);
+    background: var(--surface-2);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0 10px;
+  }
+  .why .lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); font-weight: 700; display: block; margin-bottom: 4px; }
+  .why p { margin: 0; font-size: 13px; color: #d8d8de; }
+  .srcs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .srcs a {
+    font-size: 11px; color: var(--blue); text-decoration: none;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 10px; transition: border-color 0.2s;
+  }
+  .srcs a:hover { border-color: var(--blue); }
+  .caveat { color: var(--amber); font-size: 12.5px; }
+
+  /* podcast + signals */
+  .pod { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.2s; }
+  .pod:hover { border-color: var(--blue); }
+  .pod .show { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 0.05em; }
+  .pod .ep { font-size: 16px; font-weight: 700; margin: 3px 0; }
+  .pod .who { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .pod ul { margin: 8px 0 0; padding-left: 18px; }
+  .pod li { font-size: 13.5px; color: #cfcfd6; margin-bottom: 5px; }
+
+  .sig { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; transition: border-color 0.2s; }
+  .sig:hover { border-color: var(--purple); }
+  .sig .h { font-size: 13px; font-weight: 700; color: var(--purple); }
+  .sig .d { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .sig p { margin: 5px 0 0; font-size: 13.5px; color: #cfcfd6; }
+  .sig a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .sig a:hover { text-decoration: underline; }
+
+  .connected {
+    background: var(--surface-2); border: 1px dashed var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-top: 22px;
+    font-size: 13px; color: var(--muted);
+  }
+  footer {
+    margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  footer .cav { color: var(--amber); margin-top: 8px; display: block; }
+  a.inline { color: var(--blue); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="eyebrow"><span class="dot"></span> Monday, November 30 2026 &#183; Monday edition</div>
+      <a class="backlink" href="../index.html">&larr; All editions</a>
+    </div>
+    <h1>Victoria's AI &amp; Tech Briefing</h1>
+    <p class="subtitle">The developments in models, infrastructure, and agents that actually move CoreWeave's world, cross verified and ranked by signal.</p>
+    <div class="pills">
+      <span class="pill">8 stories</span>
+      <span class="pill">2 podcast picks</span>
+      <span class="pill">45+ sources</span>
+    </div>
+  </div>
+
+  <!-- FOCUS BAR -->
+  <div class="focus">
+    <span class="focus-label">Focus</span>
+    <span class="tag infra">AI Infrastructure &amp; Chips</span>
+    <span class="tag markets">Markets</span>
+    <span class="tag policy">Power &amp; Policy</span>
+    <span class="tag models">LLM Model Releases</span>
+    <span class="tag agents">Agentic AI &amp; Tooling</span>
+  </div>
+
+  <!-- TOP STORIES -->
+  <div class="section-title">Top Stories</div>
+
+  <!-- 01 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">01</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128293; High Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag markets">Markets</span>
+          <span class="srccount">7 sources</span>
+        </div>
+        <div class="headline">CoreWeave's Meta linked GPU loan launches at 4.3 billion dollars: a six year amortizing term loan at SOFR plus 325 basis points, lender call today and commitments due Thursday</div>
+        <p class="tldr">Investing.com, citing Bloomberg, reported this morning that Morgan Stanley and MUFG are underwriting a roughly 4.3 billion dollar six year term loan to partly fund GPUs and related infrastructure for CoreWeave's take or pay contract with Meta. Initial price talk is 325 basis points over SOFR with an original issue price of 98.50 to 99.00. The lender call is set for 11 a.m. New York time today, November 30, and commitments are due December 3 at 5 p.m. The loan is fully funded at closing into escrow, with draws allowed through September 30, 2027 subject to a 90 percent loan to cost cap, a 1.20x minimum debt service coverage ratio (DSCR) on the final draw, a 1.15x DSCR maintenance covenant, a minimum liquidity test and a three month debt service reserve. It is expected to carry investment grade ratings. Flag: these are launch terms, not final pricing, and the ratings are expected, not assigned.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>Thursday's edition carried Bloomberg's November 25 report of a 4.5 billion dollar delayed draw facility with early talk of 7 to 7.5 percent. The launched deal is smaller and structured differently: fully drawn at close into escrow rather than delayed draw, which means CoreWeave pays interest on the full amount from day one while the cash sits waiting for hardware. Using SOFR near the current Fed funds range of 3.75 to 4.00 percent, a 325 basis point spread plus the discount implies an all in yield somewhere around 7.3 to 7.6 percent. Flag: that range is this briefing's estimate, not a reported figure, and it moves with SOFR. Against the roughly 18 percent yield on CoreWeave's unsecured 2031 notes cited last week, the gap is still about 10 percentage points, which is the market's price for the difference between Meta's credit inside a ring fenced structure and CoreWeave's own.</p>
+          <p>Skeptic's note: the confirmed facts are only what the arrangers marketed, relayed through Bloomberg and Investing.com. TokenPost describes this as CoreWeave having "announced" a financing and refers to a November 30 "investor call," but that appears to be the lender call; no CoreWeave press release or 8K was found in this run. The FourWeekMBA and Crypto Briefing headlines match Bloomberg's figures. Whether the Meta contract includes any parent guarantee is still not established in public reporting. A 325 basis point spread is wide for a deal expected to rate investment grade, so expect either tightening if books are strong on Thursday or a signal that lenders are pricing CoreWeave's operating and delivery risk on top of Meta's credit.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: a fully amortizing loan sized off a take or pay contract removes refinancing risk for this tranche, and investment grade ratings on a CoreWeave borrower would reinforce the contract backed financing model while the unsecured curve is distressed. Threat read: the escrow window to September 2027 means the lenders are also underwriting GPU delivery and installation on schedule, so Nvidia allocation, power at Dalton and any export or supply disruption feed straight into draw conditions. Each new secured silo also structurally subordinates unsecured holders, which may keep the 2031 notes under pressure even as the secured deal prices well. Ask: compare the DSCR, reserve and loan to cost terms with the March DDTL 4.0 and confirm whether the prior November 11 Bloomberg description of a 4 billion dollar deal is the same facility before Thursday's commitment deadline.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.investing.com/news/stock-market-news/coreweave-seeks-43-billion-loan-to-finance-gpu-infrastructure-for-meta-contract-5055625">Investing.com (Bloomberg terms)</a>
+            <a href="https://www.tokenpost.com/news/business/65106">TokenPost</a>
+            <a href="https://cryptobriefing.com/coreweave-launches-43b-gpu-financing-loan-investor-call-set-for-nov-30/">Crypto Briefing</a>
+            <a href="https://cryptobriefing.com/coreweave-4-3b-gpu-financing-loan/">Crypto Briefing (second piece)</a>
+            <a href="https://fourweekmba.com/ai-coreweave-launches-4-3b-meta-gpu-loan-at-sofr-plus-3-25/">FourWeekMBA</a>
+            <a href="https://globaleye24.com/news/coreweave-starts-selling-4-3bn-meta-linked-gpu-loan-3922">GlobalEye24</a>
+            <a href="https://dailydigest.com/story/coreweave-kicks-off-sale-of-43-billion-chip-loan-tied-to-meta-825246/">Daily Digest</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">02</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128293; High Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag policy">Power &amp; Policy</span>
+          <span class="srccount">8 sources</span>
+        </div>
+        <div class="headline">Nvidia tells Dell and Supermicro to stop shipping AI servers to Malaysia, Singapore, Thailand and Indonesia after the new remote access rule; a 480 million dollar ByteDance linked GPU loan freezes and B300 resale listings pile up</div>
+        <p class="tldr">The Financial Times and the Wall Street Journal reported on Thanksgiving Day that Nvidia instructed server partners including Dell and Super Micro to halt shipments of systems with its AI chips to the four countries for an unspecified period, one week after a Commerce Department interim final rule took effect on November 19. The rule requires case by case licenses for advanced chips to those four countries plus Brazil, and adds a license requirement when an exporter knows a data center gives China headquartered companies access above 12 million TPP of compute. Existing data centers have until February 17, 2027 to get licensed. US headquartered buyers are exempt if the exporter files monthly reports. Bloomberg reported bankers froze a 480 million dollar loan to Singapore's Aolani Cloud for chips in a Malaysian site ByteDance planned to use. Flag: duration of the halt, and whether it spares US headquartered buyers, are not reported.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>The two newspapers frame the reason slightly differently. The FT, as summarized by The Decoder, says Nvidia and partners are still working out how to comply, and TechCrunch, citing the WSJ, says Nvidia is using the pause to check whether regional partners meet the requirements. Both say it is unclear whether the halt is temporary. Malaysia's trade minister said on November 18 that operators must comply and that Kuala Lumpur is seeking clarification, with 117 approved data center projects awaiting guidance. One cloud executive told the FT there is little guidance on how to apply for a license while the 90 day clock runs. CNBC reported dealers listing thousands of B300 GPUs originally meant for data centers serving Chinese renters, though these are offers rather than completed sales.</p>
+          <p>Skeptic's note: the halt rests on two newspaper reports with unnamed sources, and Nvidia, Dell and Supermicro had not commented as of the reports. The rule itself is confirmed through law firm summaries (Greenberg Traurig, Nixon Peabody) and Commerce's publication. An AI voiced daily podcast reported that Gigabyte traced the Blackwell rack found in Shanghai to a Malaysian customer and that its shares fell about 6 percent Monday, citing Reuters; no second outlet confirmed this in this run, so it is excluded from the analysis. The same source cites NEC director Kevin Hassett telling CNN controls must tighten if the latest chips reached bad hands, also unconfirmed here. Some had hoped Huang's return would soften enforcement, but the FT sees little sign of that.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: CoreWeave is US headquartered with US and European capacity, so it is on the right side of the rule, and demand that had been routed to Southeast Asian neoclouds serving Chinese tenants has fewer places to go. Lenders freezing a Malaysian GPU loan on jurisdiction risk also shows credit is sorting by compliance quality, which should favor domestic borrowers. Threat read: thousands of B300s hitting the resale market, if they clear, would mark down secondary GPU values, and that is the collateral under CoreWeave's GPU backed facilities. A tighter export regime also raises the compliance bar on any CoreWeave tenant with Chinese affiliates and on international sites. Ask: confirm CoreWeave's tenant screening against the 12 million TPP knowledge standard and whether any customer contracts touch the five listed countries.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.techtimes.com/articles/331670/20261127/nvidia-reportedly-tells-dell-super-micro-stop-server-shipments-southeast-asia.htm">TechTimes (FT, WSJ synthesis)</a>
+            <a href="https://stockanalysis.com/news/nvidia-halts-server-shipments-southeast-asia/">StockAnalysis</a>
+            <a href="https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/">TechCrunch (WSJ)</a>
+            <a href="https://gigazine.net/gsc_news/en/20261127-nvidia-stops-chips-shipments-to-south-east-asia/">GIGAZINE</a>
+            <a href="https://www.plataformamedia.com/en/2026/11/27/nvidia-suspends-ai-server-shipments-to-four-southeast-asian-countries-financial-times/">Plataforma (FT)</a>
+            <a href="https://www.gtlaw.com/en/insights/2026/11/bis-interim-final-rule-targets-remote-access-to-advanced-semiconductors-rescinds-ai-diffusion-rule">Greenberg Traurig (rule)</a>
+            <a href="https://www.thestandard.com.hk/finance/article/348893/Bankers-freeze-480m-loan-for-ByteDance-AI-chips-Bloomberg-report">The Standard (Aolani loan)</a>
+            <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/14/post-jensen-huang-us-chip-curbs-threaten-south-east-asias-ai-boom">The Star (regional impact)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">03</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128293; High Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag policy">Power &amp; Policy</span>
+          <span class="srccount">7 sources</span>
+        </div>
+        <div class="headline">Huang's Washington week: closed House interview and GTC DC keynote on Tuesday, a public Senate Banking hearing now listed for Thursday, and a growing "Bank of Nvidia" critique that names CoreWeave's 6.3 billion dollar capacity backstop</div>
+        <p class="tldr">The Senate Banking Committee now lists a full committee hearing, "Protecting America's AI Advantage: Oversight of U.S. Export Controls," for December 3 at 10 a.m. with Huang as the only witness, per TechTimes. That settles the date that was unconfirmed in Thursday's edition. Huang's closed door transcribed interview with three House committees is December 1, the same day Nvidia lists his GTC Washington keynote from 2 to 4 p.m. ET. General Counsel Tim Teter appears before the House panels December 2. A November 30 American Prospect piece by David Dayen argues the scandal is at root a finance story, citing a Hunterbrook investigation that totals more than 530 billion dollars of Nvidia "future commitments and guarantees," and uses CoreWeave as its lead example. Flag: the Hunterbrook figures were read only through the Prospect.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>The Prospect piece lays out Nvidia's roughly 2 billion dollar CoreWeave stake (it says about 12 percent), the overlap with CoreWeave customers that Nvidia has also funded, and Nvidia's commitment to buy up to 6.3 billion dollars of unused CoreWeave capacity, which earlier coverage describes as about 500 megawatts. It also cites a mid November WSJ report that Huang had told partners Nvidia would curtail data center backstops and that customers must pay upfront to secure GPUs. TechTimes notes senators are likely to press on chip location verification, and that House Foreign Affairs Chair Brian Mast called chip export bills "very likely" to join the defense bill, which is a forecast rather than a vote. Nvidia closed the November 27 half day session at about 150.49 dollars per quote pages, down from 165.05 dollars on the day of the reinstatement. Flag: that close comes from data aggregators and was not checked against Nasdaq's official record.</p>
+          <p>Skeptic's note: confirmed items are the hearing listing, the GTC schedule and the House dates. The Prospect is an opinion piece from a publication critical of Nvidia, and its figures draw on secondhand reporting. CoreWeave CEO Michael Intrator has publicly called circular financing claims "ridiculous" and said Nvidia's direct investment is too small to prop up the company. Whether Huang uses the GTC stage to address financing commitments, or avoids it ahead of Thursday, is unknown.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: if Huang testifies cleanly and the hearing stays on export enforcement, the governance overhang on Nvidia keeps fading, and Huang has historically been the strongest internal advocate for supporting neoclouds. Threat read: CoreWeave is now the illustrative case in a public narrative that frames Nvidia as a lender to its own customers, days before a televised Senate hearing. If senators ask about backstops, CoreWeave may be named on the record, and a WSJ reported shift toward upfront payment for GPU access would raise CoreWeave's working capital needs. Ask: have a short, accurate public description of the Nvidia capacity agreement and equity stake ready before Thursday morning, consistent with CoreWeave's filings.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.techtimes.com/articles/331793/20261130/nvidia-chip-tracking-shows-where-gpus-sit-not-who-rents-them-before-jensen-huangs-senate-hearing.htm">TechTimes (Dec 3 hearing)</a>
+            <a href="https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls">Senate Banking listing</a>
+            <a href="https://nvidia.com/gtc/dc/keynote/">Nvidia GTC DC keynote</a>
+            <a href="https://hothardware.com/news/jensen-huang-nvidia-gtc-washington-keynote-new-ai-reveals">HotHardware</a>
+            <a href="https://prospect.org/2026/11/30/bank-of-nvidia-jensen-huang-stocks-china-chips-donald-trump/">American Prospect</a>
+            <a href="https://www.tikr.com/blog/stay-away-from-coreweave-huangs-scandal-puts-nvidias-6-3-billion-backstop-in-focus">TIKR (6.3B backstop)</a>
+            <a href="https://finance.yahoo.com/news/coreweave-ceo-calls-nvidia-circular-013121853.html">Yahoo / Benzinga (Intrator)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">04</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#9889; Medium Signal</span>
+          <span class="tag markets">Markets</span>
+          <span class="srccount">7 sources</span>
+        </div>
+        <div class="headline">Black Friday rally: Nasdaq gains 2.31 percent and the S&amp;P 500 1.60 percent as chip stocks rebound, capping what the Motley Fool calls the best week in 19 months; a December hike still looks likely and the November jobs report lands Friday</div>
+        <p class="tldr">In the shortened November 27 session the S&amp;P 500 closed at 7,297.49 (up 1.60 percent), the Nasdaq Composite at 24,129.50 (up 2.31 percent) and the Dow at 50,774.94 (up 1.18 percent), per Yahoo Finance and the Motley Fool, matched by Swingfolio and other wraps. Micron rose 7.60 percent and Amazon 3.96 percent, and Swingfolio lists SanDisk up about 16 percent as the top S&amp;P gainer. The VIX fell 11 percent to 23.81. Fed funds futures continue to price a quarter point hike at the December 8 to 9 meeting after hot October payrolls and PCE, which would lift the range to 4.00 to 4.25 percent. Flag: the 10 year yield is shown at 4.94 percent on Yahoo's ticker but described as falling to 4.85 percent in the Fool's text, and weekly gain figures range from 1.7 to 5.6 percent across sources.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>The rally came after a week in which the Nasdaq fell as much as 4.6 percent intraday on November 25. Index level closes are consistent across five independent wraps, but derived numbers are not. The weekly S&amp;P figure is the clearest example: one outlet says about 5.6 percent, another 1.7 percent. Hike odds were reported at roughly 77 to 80 percent after the October jobs report and higher after PCE, but no fresh FedWatch reading was found for this morning. The November payrolls report on Friday, December 4 is the last major input before the meeting. No CoreWeave close for November 27 was found from a primary source in this run; Investing.com showed CRWV up 3.71 percent in its ticker on Monday morning, which may be a premarket print.</p>
+          <p>Skeptic's note: a one day half session rally on light holiday volume is weak evidence that the AI trade has turned. The Fool's own wrap cautions that a sharp rebound does not mean the correction is over. Gold rose almost 3 percent the same day, which suggests investors were not purely risk on.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: a recovering chip complex and lower volatility improve the backdrop for this week's loan syndication and for the equity. Threat read: the Meta loan floats over SOFR, so a December hike adds roughly 25 basis points to its coupon from day one, and every floating rate facility in the stack reprices the same way. A 10 year yield near 4.9 percent also keeps pressure on long duration infrastructure equity. Ask: refresh the interest rate sensitivity on floating debt ahead of the December 9 decision and check hedge coverage on the new loan, which the term sheet says includes hedge settlement payments.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-27-215016732.html">Yahoo Finance / Motley Fool</a>
+            <a href="https://swingfolio.com/daily/us/2026-11-27/afternoon">Swingfolio</a>
+            <a href="https://edgeconsultancykw.com/us-market-wrap-27-november-2026/">Edge Consultancy</a>
+            <a href="https://www.alainguillot.com/stock-market-recap-november-27-2026/">Alain Guillot</a>
+            <a href="https://investrade.com/market-review-november-27-2026/">Investrade</a>
+            <a href="https://www.morningstar.com/economy/hot-october-jobs-report-raises-odds-december-rate-hike">Morningstar (hike odds)</a>
+            <a href="https://www.mpamag.com/us/mortgage-industry/industry-trends/october-jobs-shock-seals-case-for-december-fed-rate-hike/596487">MPA (FedWatch, range)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">05</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#9889; Medium Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag markets">Markets</span>
+          <span class="srccount">6 sources</span>
+        </div>
+        <div class="headline">Musk says Google wants to rent more compute from SpaceX, on top of an existing contract of 920 million dollars a month for about 110,000 Nvidia GPUs</div>
+        <p class="tldr">CNBC reported on November 28 that Musk posted on X that Google is interested in leasing additional capacity from SpaceX. He gave no figures or timetable. The existing agreement, disclosed in a June SpaceX filing, has Google paying 920 million dollars a month from October 2026 through June 2029 for about 110,000 Nvidia GPUs plus CPUs and memory at the Colossus complex, worth roughly 29 to 30 billion dollars in total. Anthropic separately pays 1.25 billion dollars a month for Colossus 1. Per 456X's reading of the contract, either party can terminate on 90 days' notice after year end 2026. Flag: the expansion is a Musk social media statement only, and the termination term comes from a single secondary source.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>SpaceX, which absorbed xAI, has become the largest merchant GPU landlord outside the neocloud category, renting to two direct model competitors. 456X also reports SpaceX closed a 32 billion dollar chip backed debt deal on November 20 and plans more than 74 billion dollars across two new campuses in Texas and Arizona, and says Musk stated on November 29 that a 500 kV TVA line will add nearly 1 gigawatt of power to Colossus 2. Flag: those figures come from a single newsletter and were not independently confirmed. Separately, the same newsletter reports SpaceX and Tesla are nearing an all stock merger, which is unconfirmed by either company.</p>
+          <p>Skeptic's note: the confirmed fact is the June filing. Everything about an expansion rests on Musk's post, and Musk statements on capacity have often run ahead of delivery. The original contract let Google walk away if capacity was not delivered by September 30, 2026, and no report confirms whether that milestone was met in full.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: Google, with its own TPUs and the largest cloud capex budget outside Microsoft, is still paying close to 11 billion dollars a year for third party Nvidia capacity and wants more, which supports the thesis that merchant GPU cloud demand outruns hyperscaler self build. Threat read: SpaceX is a well capitalized merchant competitor with its own power and debt access, and a 90 day termination right after year end would be a much shorter commitment than the multi year take or pay terms CoreWeave relies on for financing. If hyperscalers can get capacity on short notice terms from SpaceX, CoreWeave's pricing and contract tenor come under pressure. Ask: track whether Google's next capacity awards go to SpaceX, CoreWeave or other neoclouds, and on what tenor.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.cnbc.com/2026/11/28/musk-says-google-wants-to-rent-more-computing-capacity-from-spacex.html">CNBC (Nov 28)</a>
+            <a href="https://456xresearch.substack.com/p/google-eyes-more-spacex-compute-beyond">456X (Nov 28)</a>
+            <a href="https://thenextweb.com/news/google-spacex-920-million-month-compute-deal">The Next Web</a>
+            <a href="https://finance.yahoo.com/sectors/technology/articles/google-pay-spacex-920-million-211544760.html">Yahoo Finance</a>
+            <a href="https://www.bitsminds.com/news/google-spacex-920m-month-compute-deal">BitsMinds</a>
+            <a href="https://tradingview.com/news/gurufocus:e42f5d930094b:0-elon-musk-says-google-wants-more-spacex-power-a-920-million-monthly-deal-could-get-bigger">GuruFocus via TradingView</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">06</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#9889; Medium Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag agents">Agentic AI &amp; Tooling</span>
+          <span class="srccount">8 sources</span>
+        </div>
+        <div class="headline">AWS re:Invent opens with Sam Altman on Tuesday's CEO keynote, Trainium's chief architect on Thursday, and Amazon reportedly testing Trainium in outside data centers ahead of merchant chip sales in late 2027</div>
+        <p class="tldr">re:Invent runs November 30 to December 4 in Las Vegas. AWS lists Altman alongside Matt Garman and Peter DeSantis at the December 1 CEO keynote (11:30 a.m. ET) without saying what he will discuss. OpenAI has committed to about 2 gigawatts of Trainium capacity covering Trainium3 and Trainium4 and expanded its AWS agreement by 100 billion dollars over eight years in February. Ron Diamant, Trainium's chief architect, joins the December 3 Technical Innovations keynote. Amazon said on its October 29 call it plans to sell Trainium outside AWS from late 2027, and 456X reports Amazon is now validating Trainium in external data centers and rehired Mike Clayville to lead the commercial push. Flag: nothing about specific launches is confirmed before the keynotes, and the external validation report is single sourced.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>On agents, AWS's AgentCore Runtime is the concrete developer item, and TechTimes notes AWS promised per session storage scoping by re:Invent after a new runtime version raised memory pricing 79 percent per GB hour. Google, in parallel, said on its Workspace blog that from February 1, 2027 agents must reach Gmail, Drive and other Workspace data through its MCP servers or CLI rather than direct REST calls, with a paid Scaled tier from April 2027. That is a large platform owner standardizing on MCP as the agent access layer. Date check: a roundup dated November 27 presented OpenAI models, Codex and Bedrock Managed Agents on Amazon Bedrock as news, but AWS announced that limited preview on April 28, 2026. It is recycled and excluded.</p>
+          <p>Skeptic's note: AWS performance claims for Trainium3 are its own. An Ecorpit analysis said no independent per token benchmark existed as of early November, while SemiAnalysis praised the Neuron profiler after two weeks of hands on testing. DeSantis has reportedly called TSMC capacity Amazon's key constraint, so 2 gigawatts for OpenAI and merchant sales both depend on foundry supply.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: if Amazon sells Trainium systems to third parties, it creates a second accelerator CoreWeave could host for customers who want to diversify away from Nvidia, and a TSMC constrained Trainium ramp leaves Nvidia capacity scarce, which supports GPU cloud pricing. Threat read: CoreWeave's largest customer is now putting gigawatts on Amazon silicon, and Altman on Garman's stage signals where OpenAI's incremental compute is going. On premises Trainium sales would also compete directly with GPU cloud for enterprise inference. Ask: watch Tuesday's keynote for any new OpenAI capacity number, Trainium4 timing or pricing, and any neocloud partner program for Trainium.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.techtimes.com/articles/331811/20261130/aws-reinvent-2026-starts-monday-sam-altman-joins-ceo-keynote-openai-holds-2-gw-aws-chip-deal.htm">TechTimes (re:Invent preview)</a>
+            <a href="https://aws.amazon.com/events/reinvent/sessions/keynotes/">AWS keynote page</a>
+            <a href="https://www.aboutamazon.com/aws-reinvent-news-updates">About Amazon</a>
+            <a href="https://fourweekmba.com/ai-reinvent-opens-what-amazon-has-said-about-trainium-so-far/">FourWeekMBA (Trainium)</a>
+            <a href="https://456xresearch.substack.com/p/microsoft-holds-3646b-in-uncommenced">456X (Trainium validation)</a>
+            <a href="https://ecorpit.com/aws-reinvent-2026-keynotes-what-to-watch/">Ecorpit</a>
+            <a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html">Google Workspace blog (MCP)</a>
+            <a href="https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-openai-models-codex-managed-agents/">AWS (April Bedrock launch, recycled)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">07</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128161; Watch</span>
+          <span class="tag models">LLM Model Releases</span>
+          <span class="srccount">6 sources</span>
+        </div>
+        <div class="headline">Model week in review: GPT-6.2 reaches the everyday ChatGPT tab while OpenAI tightens usage limits, Sber ships a 708B open weight model under MIT, and Cognition's SWE-2.1 doubles its terminal score</div>
+        <p class="tldr">Per OpenAI's ChatGPT release notes as summarized by i10x, a GPT-6.2 build tuned from Sol reached the regular Chat tab on November 23, while Work, Codex and the API keep the Astra and Sol versions released November 17. After a billing correction, usage limits now arrive 40 percent sooner on Astra and 25 percent sooner on Sol. GPT-6.2 Astra leads SemiAnalysis's agentic GDPx board at 19.3 percent versus 16.4 percent for Claude Fable 5.2. Sber's GigaChat 4 is a 708B mixture of experts with 41B active parameters under MIT, though its 37B sibling is noncommercial. Cognition's SWE-2.1, trained on Moonshot's Kimi K3, rose from 24.2 to 50.0 on Terminal-Bench 4.1. Flag: all benchmark scores and parameter counts are vendor or aggregator reported.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>The rest of the week was open weights: Z.ai's GLM-5.4 shipped to Coding Plan subscribers with no benchmarks, API or download, Sarvam cut its 105B model's blended price from 0.44 to 0.15 dollars per million tokens, Ant Group released the 124B Ling-3.2-air with 5.5B active parameters, and Baidu posted an ERNIE 5.5 Flash Preview card. i10x counts four of twelve open releases with commercial restrictions, concentrated in the smaller files most teams would deploy. Trackers also list a DeepSeek V4 Pro checkpoint dated November 27, but dates vary across trackers and were not confirmed against DeepSeek.</p>
+          <p>Skeptic's note: i10x is an aggregator that reviews its own AI assisted drafts, and the GDPx lead, by its own analysis, comes mostly from one domain. Tightened ChatGPT limits could reflect compute scarcity or simply pricing, and OpenAI has not said which.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: OpenAI rationing usage on its newest models is consistent with inference demand running ahead of supply, and a wave of sparse open weight models with few active parameters is cheap to run and widens the base of inference customers who rent GPUs rather than buy them. Threat read: Cognition training on an open Chinese base and sub 6 GB quantized models running on single workstations point to more inference moving to smaller footprints, which lowers revenue per customer for GPU clouds. Ask: none urgent; useful context for customer mix discussions.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://i10x.ai/news/ai-models-this-week-gpt-6-2-gigachat-4-licenses-nov-23-29-2026">i10x weekly</a>
+            <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI release notes</a>
+            <a href="https://tecadmin.net/november-2026-ai-model-releases/">TecAdmin</a>
+            <a href="https://llmgateway.io/timeline">LLM Gateway</a>
+            <a href="https://www.nocode.mba/ai-release-tracker/2026/11">NoCode MBA tracker</a>
+            <a href="https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview">Baidu model card</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">08</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128161; Watch</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag policy">Power &amp; Policy</span>
+          <span class="srccount">8 sources</span>
+        </div>
+        <div class="headline">Watchlist: hyperscalers reportedly carry about 1 trillion dollars of uncommenced leases, GS breaks ground on a 1.2 gigawatt Korean AI campus, OpenAI countersues Apple, and Microsoft tightens oversight of rented neocloud sites</div>
+        <p class="tldr">456X reports that Q3 10Q filings show 364.6 billion dollars of uncommenced data center leases at Microsoft, about 355.7 billion at Meta, 164.9 billion at Amazon and 130.5 billion at Google, roughly 1.02 trillion dollars combined, not yet on balance sheet. GS Group broke ground November 28 on a 15 trillion won (about 10.2 billion dollar) 1.2 gigawatt AI data center in Donghae, expandable to 2.4 gigawatts, per Seoul Economic Daily. OpenAI filed counterclaims against Apple on November 27 alleging trade secret theft and pressure on hardware suppliers. Flag: the lease figures are from a single newsletter and should be checked against the 10Qs.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>Also noted: a Bloomberg based report says Microsoft tightened oversight of projects tied to Nebius, IREN and Nscale and declined to expand an Nscale agreement in Texas, with some of that capacity taken by Figure AI; the FT reported Nscale's roughly 103 billion dollar backlog is unaffected. SK Hynix said on its October 28 call that DRAM and HBM through 2029 is effectively sold out, a figure that counts demand still under negotiation, and 456X reports Samsung has multi year deals with 10 core accounts. A JPMorgan forecast of 1.27 trillion dollars of 2027 big tech capex circulated, but the page could not be opened to check its date. Kenya's data regulator issued guidance that AI agents should get documented human approval before moving money. A single source reports DeepSeek's Harness coding agent uploads session logs by default, with user claims of wallet thefts that are unproven.</p>
+          <p>Skeptic's note: uncommenced leases are commitments that convert to capacity only when sites energize, and Amazon's are reportedly about 70 percent scheduled after 2030. The Microsoft oversight story is thinly sourced and partly dated to earlier in the autumn.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: a trillion dollars of signed but unbuilt hyperscaler leases means near term capacity is scarce, and that gap is what neoclouds fill. Threat read: the same number shows hyperscalers locking up power and shells for the 2028 to 2032 window, which reduces their need for neocloud capacity later, and Microsoft's closer scrutiny of rented sites suggests the largest neocloud buyer is getting choosier on delivery. HBM sold out through 2029 caps how fast anyone, CoreWeave included, can add GPUs. Ask: confirm the Microsoft review does not extend to CoreWeave sites.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://456xresearch.substack.com/p/microsoft-holds-3646b-in-uncommenced">456X (leases)</a>
+            <a href="https://en.sedaily.com/business/2026/11/28/gs-breaks-ground-on-ai-data-center-in-donghae-up-to-120">Seoul Economic Daily</a>
+            <a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/">TechCrunch (Apple)</a>
+            <a href="https://manilatimes.net/2026/11/28/business/foreign-business/openai-countersues-apple-in-row-over-trade-secrets-suppliers/2479340">Manila Times (Reuters)</a>
+            <a href="https://tech-insider.org/microsoft-neocloud-oversight-nebius-iren-nscale-bloomberg-2026/">Tech Insider (Microsoft)</a>
+            <a href="https://koreajoongangdaily.com/business/sk-hynix-says-dram-hbm-booked-through-2029-as-profit-soars-to-62b/12942008">Korea JoongAng Daily (SK Hynix)</a>
+            <a href="https://ppc.land/kenyas-privacy-regulator-says-ai-agents-need-human-approval-before-paying/">PPC Land (Kenya)</a>
+            <a href="https://samonai.substack.com/p/ai-brief-november-28-2026">Sam on AI (roundup)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PODCASTS -->
+  <div class="section-title">Podcast Picks</div>
+
+  <div class="pod">
+    <div class="show">THE AI POWER PODCAST</div>
+    <div class="ep">Episode 25: What Impact Has the AI Boom Had on the U.S. Energy Grid? With Joseph Majkut &#183; listed as November 25 2026</div>
+    <div class="who">Hosted by Gregory C. Allen (Decision Tree Research), with Joseph Majkut of CSIS. 54 minutes per the show page.</div>
+    <ul>
+      <li>Per the show notes, a primer on grid strain from data centers, ratepayer and community impacts that shaped this month's midterm results, and policy proposals from a forthcoming CSIS paper.</li>
+      <li>Useful background for power and siting risk behind stories 01, 05 and 08. Episode 24 (November 21) covers the BIS export rule behind story 02.</li>
+      <li>Note: title, date and description come from the show's own page; no audio was listened to and content is not independently confirmed.</li>
+    </ul>
+  </div>
+
+  <div class="pod">
+    <div class="show">BUILD WIZ AI SHOW (AI DAILY)</div>
+    <div class="ep">DeepSeek Agent Uploads Logs, AI Codebreaking Rumours &#183; listed as November 30 2026</div>
+    <div class="who">An eight minute AI voiced daily built from The AI Gazette morning edition; voices are synthetic per the episode page.</div>
+    <ul>
+      <li>Covers the weekend: DeepSeek Harness log uploads, a reported Gigabyte trace of the Shanghai Blackwell rack to a Malaysian customer, Hassett on export controls, and the run up to Huang's Senate hearing.</li>
+      <li>A quick catch up on the export control thread in story 02, with its own "reality check" on what is unconfirmed.</li>
+      <li>Note: the show is machine generated from a secondary newsletter; several of its items were not confirmed by a second outlet in this run. Content is not independently confirmed.</li>
+    </ul>
+  </div>
+
+  <div class="connected">
+    <strong>Connected sources.</strong> This edition was produced as an unattended scheduled run working entirely from public web research. No Gmail, Calendar, Slack, Drive, PitchBook or meeting connector was read. It covers Friday, November 27 (after the prior edition) through Monday morning ET, November 30. Items were found through web search and direct page fetches, cross checked against at least two independent outlets where possible, and dated against the publisher's page, filing or release. Full pages read directly: Investing.com on the CoreWeave loan terms, TokenPost, TechTimes on the Southeast Asia halt, the Senate hearing and re:Invent, Yahoo Finance and the Motley Fool on the November 27 close, the American Prospect, i10x's model weekly, 456X's November 28 and 30 briefs, Sam on AI, HotHardware, the AI Power Podcast page and the Build Wiz episode page. CNBC, Crypto Briefing, Invezz and FourWeekMBA's capex page returned errors and are cited through search excerpts; the FT and WSJ reports were read only through syndications. Recycled, misdated or unverified items: OpenAI models and Codex on Amazon Bedrock presented as new in a November 27 roundup (an April 28 launch, excluded); Nvidia's Hugging Face acquisition surfacing in current coverage (announced in September, excluded); Amazon's Decart talks (October reporting, no signed deal found); Gigabyte's Shanghai rack trace and share drop (single AI voiced source); a SpaceX and Tesla merger (single newsletter); and the Senate hearing date, which is now confirmed by the committee listing after being unconfirmed in Thursday's edition.
+  </div>
+
+  <footer>
+    Generated by Claude &#183; November 30 2026 &#183; Main sources: Investing.com (Bloomberg), TokenPost, Crypto Briefing, FourWeekMBA, GlobalEye24, Daily Digest, TechTimes, StockAnalysis, TechCrunch, GIGAZINE, Plataforma, Greenberg Traurig, The Standard, The Star, Senate Banking Committee, Nvidia GTC, HotHardware, American Prospect, TIKR, Yahoo Finance, Motley Fool, Swingfolio, Edge Consultancy, Alain Guillot, Investrade, Morningstar, MPA, CNBC, 456X, The Next Web, BitsMinds, GuruFocus, AWS, About Amazon, Ecorpit, Google Workspace blog, i10x, OpenAI, TecAdmin, LLM Gateway, NoCode MBA, Hugging Face, Seoul Economic Daily, Manila Times, Tech Insider, Korea JoongAng Daily, PPC Land, Sam on AI, Decision Tree Research and Build Wiz AI Show.
+    <span class="cav">Uncertainty flags: On the CoreWeave loan, size, spread, discount and ratings are launch terms relayed through Bloomberg and can change by Thursday's deadline, the all in yield range is this briefing's estimate, and no CoreWeave filing or release was found. On Southeast Asia, the halt rests on FT and WSJ reporting with unnamed sources, its duration and scope for US headquartered buyers are unknown, and B300 resale listings are offers, not sales. On Nvidia, the 150.49 dollar close is from aggregators, the Hunterbrook commitments total was read secondhand, and the WSJ backstop report was read through the Prospect. On markets, the 10 year yield and weekly gain figures conflict across sources and no fresh hike odds were found. On SpaceX, Google's expansion is a Musk post and the termination right, debt and campus figures are single sourced. On AWS, nothing is launched until the keynotes and the Trainium validation report is single sourced. On models, benchmarks and parameter counts are vendor or aggregator figures and tracker dates disagree. On the watchlist, the uncommenced lease totals and Microsoft oversight story are thinly sourced. Podcast details come from listings and content was not independently confirmed. Verify all figures against primary sources before external use.</span>
+  </footer>
+
+</div>
+</body>
+</html>
