@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victoria's AI &amp; Tech Briefing — December 10 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #17171a;
+    --surface-2: #1f1f24;
+    --border: #2a2a30;
+    --text: #e8e8ea;
+    --muted: #9a9aa5;
+    --purple: #7c6df5;
+    --blue: #4fc3f7;
+    --amber: #ffb74d;
+    --green: #66d19e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, #1b1730 0%, #17171a 60%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 26px 30px;
+    margin-bottom: 22px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 10px 2px rgba(124,109,245,0.8);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .backlink {
+    color: var(--blue);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .backlink:hover { color: var(--purple); border-color: var(--purple); }
+  h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Focus bar */
+  .focus {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 26px;
+  }
+  .focus .tag { font-size: 12px; }
+  .focus-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; align-self: center; margin-right: 4px;
+  }
+
+  .section-title {
+    font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin: 34px 0 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--purple); }
+  .card-head { display: flex; align-items: flex-start; gap: 12px; }
+  .rank {
+    font-size: 20px; font-weight: 800; color: var(--purple);
+    line-height: 1.2; min-width: 30px;
+  }
+  .card-body { flex: 1; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .tag.models { color: #b9adf9; border-color: #3a3468; background: #211d3a; }
+  .tag.infra { color: #7fd6f9; border-color: #24485a; background: #102731; }
+  .tag.agents { color: #8ee6b6; border-color: #24503c; background: #10281d; }
+  .tag.policy { color: #f5c78a; border-color: #5a4524; background: #2a2010; }
+  .tag.markets { color: #f59ab0; border-color: #5a2436; background: #2a1018; }
+  .signal {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+    color: var(--amber); background: #2a2010; border: 1px solid #5a4524;
+  }
+  .srccount { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .headline { font-size: 18px; font-weight: 700; margin: 2px 0 8px; letter-spacing: -0.01em; }
+  .tldr { color: var(--text); margin: 0 0 10px; }
+  .toggle {
+    color: var(--blue); font-size: 13px; font-weight: 600; cursor: pointer;
+    user-select: none; display: inline-block; margin-bottom: 2px;
+  }
+  .toggle:hover { color: var(--purple); }
+  .detail { display: none; margin-top: 10px; }
+  .detail.open { display: block; }
+  .detail p { margin: 0 0 10px; color: #cfcfd6; font-size: 14px; }
+  .why {
+    border-left: 3px solid var(--purple);
+    background: var(--surface-2);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0 10px;
+  }
+  .why .lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); font-weight: 700; display: block; margin-bottom: 4px; }
+  .why p { margin: 0; font-size: 13px; color: #d8d8de; }
+  .srcs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .srcs a {
+    font-size: 11px; color: var(--blue); text-decoration: none;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 10px; transition: border-color 0.2s;
+  }
+  .srcs a:hover { border-color: var(--blue); }
+  .caveat { color: var(--amber); font-size: 12.5px; }
+
+  /* podcast + signals */
+  .pod { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.2s; }
+  .pod:hover { border-color: var(--blue); }
+  .pod .show { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 0.05em; }
+  .pod .ep { font-size: 16px; font-weight: 700; margin: 3px 0; }
+  .pod .who { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .pod ul { margin: 8px 0 0; padding-left: 18px; }
+  .pod li { font-size: 13.5px; color: #cfcfd6; margin-bottom: 5px; }
+
+  .sig { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; transition: border-color 0.2s; }
+  .sig:hover { border-color: var(--purple); }
+  .sig .h { font-size: 13px; font-weight: 700; color: var(--purple); }
+  .sig .d { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .sig p { margin: 5px 0 0; font-size: 13.5px; color: #cfcfd6; }
+  .sig a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .sig a:hover { text-decoration: underline; }
+
+  .connected {
+    background: var(--surface-2); border: 1px dashed var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-top: 22px;
+    font-size: 13px; color: var(--muted);
+  }
+  footer {
+    margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  footer .cav { color: var(--amber); margin-top: 8px; display: block; }
+  a.inline { color: var(--blue); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="eyebrow"><span class="dot"></span> Thursday, December 10 2026 &#183; Thursday edition</div>
+      <a class="backlink" href="../index.html">&larr; All editions</a>
+    </div>
+    <h1>Victoria's AI &amp; Tech Briefing</h1>
+    <p class="subtitle">The developments in models, infrastructure, and agents that move CoreWeave's world, cross verified and ranked by signal.</p>
+    <div class="pills">
+      <span class="pill">8 stories</span>
+      <span class="pill">2 podcast picks</span>
+      <span class="pill">45+ sources</span>
+    </div>
+  </div>
+
+  <!-- FOCUS BAR -->
+  <div class="focus">
+    <span class="focus-label">Focus</span>
+    <span class="tag infra">AI Infrastructure &amp; Chips</span>
+    <span class="tag markets">Markets</span>
+    <span class="tag policy">Power &amp; Policy</span>
+    <span class="tag models">LLM Model Releases</span>
+    <span class="tag agents">Agentic AI &amp; Tooling</span>
+  </div>
+
+  <!-- TOP STORIES -->
+  <div class="section-title">Top Stories</div>
+
+  <!-- 01 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">01</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128293; High Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag markets">Markets</span>
+          <span class="srccount">7 sources</span>
+        </div>
+        <div class="headline">Nscale begins a "managed ramp down" at its Monarch campus in West Virginia, the site behind Anthropic's reported 45 billion dollar contract, until project financing closes in Q1 2027; it also drops its 1.65 billion dollar Anyscale acquisition</div>
+        <p class="tldr">Nscale said on Wednesday, December 9, in a statement first reported by WV MetroNews and then by Bloomberg, that it is "beginning a managed ramp down of work at the Monarch Compute Campus" in Mason County, and that construction "will resume and accelerate after the project financing is closed," which it expects in Q1 2027. Per Bloomberg, Anthropic agreed to spend 45 billion dollars over six years for the first portion of the campus and can walk away if Nscale cannot deliver compute on time. Bloomberg also reports that a credit backstop Nscale has been negotiating with Nvidia has been delayed, that Nscale has stopped hiring for many roles and delayed paying some invoices, and that it will not complete the all stock Anyscale deal. Nscale and Anyscale confirmed the termination jointly and say they will work as partners. Flag: the 45 billion dollar contract value and the roughly 30 billion dollars Nscale needs to finish the campus come from Bloomberg's reading of IPO paperwork, not from a Nscale or Anthropic statement.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>This is the first public stall of a flagship neocloud build tied to a frontier lab contract, and it lands the same evening Nvidia's 10Q (story 02) said its neocloud partners face financing and infrastructure delays. Context from the past six weeks makes it a pattern rather than a one off: Nscale already pushed its New York IPO to 2027 (Bloomberg says March is the likeliest window), its IPO filing showed about 5.5 billion dollars of debt, and Bloomberg reported in November that Microsoft walked away from some Nscale projects, including a UK site held up by grid power. Nscale's largest shareholder, Aker, fell as much as 6.3 percent in Oslo on Thursday per TNW. Elon Musk replied on X early Thursday that if even Meta "has trouble raising debt, there is little hope for those companies who are neither investment grade nor have other major sources of income"; he did not name Nscale, and the Meta reference is his characterization.</p>
+          <p>Skeptic's note: confirmed are Nscale's own statement (ramp down, Q1 2027 financing target, essential crews stay on site) and the joint Anyscale termination. Reported, not confirmed: the Nvidia backstop delay, the invoice delays, Anthropic's walk away right and the 30 billion dollar funding need, all via Bloomberg sources or filings we did not read. One outlet (AI Learning Guides) cites a roughly 460 megawatt Anthropic contract and a February funding deadline; neither appears in the Bloomberg, Quartz or TNW copy we read, so treat both as unverified. Several outlets describe neocloud stocks as lower in early Thursday trading but none we read gave a CoreWeave or Nebius percentage.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: CoreWeave closed 3 billion dollars of equity the same day (story 03) and has said its existing backlog is funded through 2027, so a weaker rival missing milestones could push Anthropic, which already buys from multiple providers, toward capacity that is financed and energized. A walk away right on a 45 billion dollar contract is exactly the kind of demand that could be placed elsewhere quickly. Threat read: lenders and equity investors tend to price neoclouds as a group, and Musk's "neither investment grade nor other income" line describes CoreWeave's parent as well; a visible stall raises the cost of the next DDTL and makes Nvidia's own backstops look more conditional. Ask: does Anthropic have near term capacity gaps CoreWeave could fill if Monarch slips past mid 2027, and are any of CoreWeave's own financing conditions tied to Nvidia guarantees of the kind Nscale is waiting on?</p>
+          </div>
+          <div class="srcs">
+            <a href="https://finance.yahoo.com/technology/ai/articles/nscale-pauses-construction-major-data-232902967.html">Bloomberg via Yahoo</a>
+            <a href="https://thenextweb.com/news/nscale-monarch-campus-pause-anthropic-anyscale-deal-ends">TNW</a>
+            <a href="https://qz.com/nscale-pausing-anthropic-data-center-west-virginia-121026">Quartz</a>
+            <a href="https://247wallst.com/investing/2026/12/10/elon-musk-issues-grave-warning-about-financing-after-nscale-pauses-a-crucial-west-virginia-data-center-for-anthropic">24/7 Wall St. (Musk post)</a>
+            <a href="https://kalkine.ca/news/artificial-intelligence/what-is-weighing-on-neocloud-shares-as-nscale-temporarily-suspends-its-usd-45-billion-anthropic-build">Kalkine</a>
+            <a href="https://ailearningguides.com/nscale-data-center-pause-neocloud-cash-crunch/">AI Learning Guides</a>
+            <a href="https://www.qovery.com/blog/who-sits-between-you-and-the-gpu-neocloud-resale-risk">Qovery (Microsoft neocloud context, Nov)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">02</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128293; High Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag policy">Power &amp; Policy</span>
+          <span class="srccount">8 sources</span>
+        </div>
+        <div class="headline">Nvidia files its delayed 10Q: no restatement, but ineffective disclosure controls, eight lawsuits, a grand jury subpoena, possibly material Taiwan export fines, and up to 118 billion dollars of guarantees including 9.5 billion dollars for partners' power and GPU systems</div>
+        <p class="tldr">Nvidia filed its Q3 FY2027 10Q (quarter ended October 25) on Wednesday, December 9, the extended deadline. Per Benzinga's read of the filing, the financial statements were not misstated, but disclosure controls were "not effective," and the prior ICFR conclusion and PwC's opinion on it should no longer be relied upon. The material weaknesses center on "tone at the top," unreported relationships and whistleblower reports that were not escalated. The filing describes eight lawsuits since November 9, a grand jury subpoena from the US Attorney's Office for the Northern District of California seeking Megaspeed information, and a review of Taiwan deliveries to one customer where fines are "reasonably possible and could be material." Shares closed up 2.28 percent at 132.82 dollars and rose about 1 to 3 percent after hours depending on the snapshot.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>For CoreWeave the governance story matters less than the balance sheet lines. Per Benzinga and Bullished, maximum guarantee exposure was 118 billion dollars at October 25, up from 108.5 billion dollars: up to 105 billion dollars for SB Energy's PORTS campus in Ohio on behalf of an OpenAI affiliate (about 4.25 gigawatts), 3.5 billion dollars for neocloud partners' land, power and shell obligations, and 9.5 billion dollars covering power and GPU system payments of two special purpose entities that lease to another party over 5 to 20 years. No payments have been made, and partners have deposited 712 million dollars in escrow on the land and power guarantees. Separately, Nvidia's AI cloud partner commitments total 32 billion dollars, mostly not yet effective because partners must first secure financing and bring capacity into operation. Total purchase and other commitments are about 518 billion dollars, with about 222 billion dollars due in fiscal 2028. Huang's salary is cut to 1 dollar through fiscal 2028.</p>
+          <p>Skeptic's note: we did not read the 10Q on EDGAR; every figure here comes from Benzinga, Bullished and Trending Topics summaries that agree with one another. Futurum's Shay Boloor attributed the 9.5 billion dollar guarantees to IREN, CoreWeave and Nebius; Benzinga does not show the filing naming them, so treat CoreWeave's involvement as unconfirmed. CFR's Chris McGuire suggested the restricted US customer is Aivres; that is his inference. Time News reported different revenue and leadership details that conflict with every other source and is not relied on. Wall Street largely read the filing as a relief because there was no restatement.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: no restatement removes a tail risk that had weighed on the whole Nvidia complex, and the filing confirms Nvidia is still willing to stand behind partners' power and GPU obligations, which lowers financing costs for neoclouds it backs. Threat read: the 32 billion dollar commitment pool is explicitly conditional on partners raising money, and the 10Q flags partner financing delays on the same day Nscale paused (story 01). That makes Nvidia support look more like an option than a guarantee for weaker credits, and any regulatory or export settlement could tighten Nvidia's appetite for new backstops. Ask: pull the 10Q to confirm whether either SPE relates to a CoreWeave site or customer, and track whether the Taiwan customer review touches any shared server OEMs.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.benzinga.com/markets/tech/26/12/64020513/nvidias-delayed-10-q-is-in-control-lapses-eight-lawsuits-1-ceo-salary-and-more">Benzinga (10Q details)</a>
+            <a href="https://www.benzinga.com/markets/tech/26/12/64021113/nvidia-sec-filing-huang-wall-street">Benzinga (analyst reaction)</a>
+            <a href="https://www.bullished.co/nvidia-takes-on-9-5-billion-in-payment-guarantees-for-partners-power-and-gpus-27be1a88/">Bullished (guarantees)</a>
+            <a href="https://www.trendingtopics.eu/nvidia-admits-many-a-i-customers-cannot-afford-their-own-growth/">Trending Topics (Nov 17 context)</a>
+            <a href="https://capefearadvisors.substack.com/p/nvidia-the-circle-draws-in">Cape Fear Advisors (Nov 20 analysis)</a>
+            <a href="https://longbridge.com/news/305948432">MarketWatch via Longbridge (Nov 18)</a>
+            <a href="https://news.ycombinator.com/item?id=50768617">NT 10Q excerpt (Hacker News)</a>
+            <a href="https://www.fool.com/investing/2026/12/08/nvidia-is-supposed-to-submit-its-10-q-filing-by-dec-9-here-s-what-would-happen-if-it-misses-the-deadline/">Motley Fool (deadline preview)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">03</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128293; High Signal</span>
+          <span class="tag markets">Markets</span>
+          <span class="srccount">6 sources</span>
+        </div>
+        <div class="headline">CoreWeave closes the 3 billion dollar Jane Street offering on schedule, netting about 2.96 billion dollars; Canaccord starts at Buy with an 80 dollar target and shares rise about 4.5 percent before the Nscale news</div>
+        <p class="tldr">Per an 8K dated December 9 (summarized by TradingView and Kalkine), CoreWeave closed the offering of 7 million Class A shares and 43 million prefunded warrants, each paired with a detachable warrant, at 60 dollars per unit, for net proceeds of about 2.96 billion dollars. The 50 million detachable warrants are exercisable at 95 dollars, and CoreWeave plus its directors and officers accepted a 60 day lockup. Canaccord Genuity initiated at Buy with an 80 dollar target, and shares were up about 4.5 percent to 46.89 dollars at 10 a.m. ET Wednesday per GuruFocus via Yahoo. Bank of America reiterated Buy with a 140 dollar target, citing long term contracts at 20 to 25 million dollars per megawatt.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>This settles the open item from Monday's edition: the release terms held, and the 50 million detachable warrant count is confirmed by the 8K summary. The 93 million figure seen in some coverage adds the 43 million prefunded warrants to the 50 million detachable warrants, so both numbers are internally consistent. 24/7 Wall St. puts CoreWeave at 44.87 dollars before Wednesday's open, down about 43 percent year to date, with total borrowings of 66.2 billion dollars and Q3 interest expense of 846 million dollars, and quotes management on more than 130,000 GPUs rolling off contract in 2027, worth about 4 billion dollars of annualized revenue with no added capex. The new 60 day lockup runs to roughly early February.</p>
+          <p>Skeptic's note: confirmed are the close, net proceeds, warrant terms and lockup (8K via summaries; we did not read the EDGAR document directly). The analyst targets are as reported by GuruFocus. 24/7 Wall St. also mentions a Jane Street commitment of about 6 billion dollars to managed inference; we could not tie that to a primary source and it may conflate separate deals. We found no reliable close for CoreWeave on Wednesday or Thursday after the Nscale news.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: cash in hand before the Nscale headline is the cleanest possible contrast with a peer that could not close financing; this is the differentiation CoreWeave can point to with lenders and customers this week. Threat read: the stock is still below the 60 dollar issue price, the 95 dollar warrants overhang upside, and equity is now a recurring part of the funding mix alongside the ATM. Ask: update the fully diluted share count with the prefunded warrants and ATM shares, and confirm whether the 60 day lockup restricts further ATM use through early February.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.tradingview.com/news/tradingview:80b54ce7d6362:0-coreweave-closes-3-0-billion-offering-nets-approximately-2-96-billion/">TradingView (8K summary)</a>
+            <a href="https://kalkinemedia.com/us/news/announcements/coreweave-announces-296-billion-december-2026-offering-featuring-warrants">Kalkine Media</a>
+            <a href="https://finance.yahoo.com/markets/stocks/articles/coreweave-stocks-rise-4-5-182722477.html">GuruFocus via Yahoo</a>
+            <a href="https://www.marketbeat.com/instant-alerts/price-coreweave-nasdaq-crwv-shares-climb-46-heres-why-2026-12-09/">MarketBeat</a>
+            <a href="https://247wallst.com/investing/2026/12/09/coreweave-stock-3-billion-dollar-opportunities-driving-its-ai-ambitions/">24/7 Wall St.</a>
+            <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-the-Pricing-of-a-3-0-Billion-Equity-Offering/default.aspx">CoreWeave IR (pricing release)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">04</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128293; High Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="srccount">6 sources</span>
+        </div>
+        <div class="headline">Broadcom posts 35.4 billion dollars of fiscal Q4 revenue with AI semiconductor revenue of 22.3 billion dollars, up 245 percent, and guides Q1 AI revenue to 26 billion dollars; call commentary cites customer vendor financing with residual value guarantees</div>
+        <p class="tldr">Per Broadcom's December 9 release (8K exhibit 99.1), Q4 FY2026 revenue was 35.442 billion dollars, up 97 percent, with semiconductor solutions at 26.5 billion dollars and infrastructure software at 8.9 billion dollars; non GAAP EPS was 3.91 dollars and free cash flow 13.3 billion dollars. Hock Tan said AI semiconductor revenue was 22.3 billion dollars and guided Q1 FY2027 AI revenue to 26.0 billion dollars on total revenue of about 38.7 billion dollars. The dividend rose 11 percent and a buyback of up to 20 billion dollars was authorized through 2027. Fiscal 2026 revenue was 106.5 billion dollars.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>Call details, per an AI generated GuruFocus summary on Yahoo that editors reviewed: XPU revenue grew about 270 percent and was about 75 percent of AI revenue; fiscal 2027 AI revenue guidance rose to 125 billion dollars from 115 billion dollars; Q1 gross margin is guided to about 71 percent from 73 percent on AI mix and memory content; Broadcom expects four XPU customers in 2027 and says all five frontier model builders are on 2029 and later roadmaps. The summary also says Broadcom extended vendor financing to two customers with residual value guarantees that could reach about 50 billion dollars by the end of fiscal 2027, and names Anthropic in that context. Flag: the 125 billion dollar fiscal 2027 AI figure, the margin guide and the 50 billion dollar guarantee figure are not in the press release and come only from the call summary; verify against the transcript.</p>
+          <p>Skeptic's note: the headline numbers are confirmed by the primary filing. Call commentary is secondary. We did not find a reliable after hours stock move. A preview cited a 21.7 billion dollar Q4 AI guide, so the 22.3 billion dollar result is a modest beat rather than a blowout.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: AI silicon demand is still compounding at triple digit rates, and frontier labs committing to multi year XPU roadmaps means total compute demand, including GPU capacity at neoclouds, keeps growing. Threat read: custom accelerators (Google TPU, Anthropic's and OpenAI's own parts) are taking a rising share of frontier spend, and both Nvidia (story 02) and now Broadcom are underwriting customers' balance sheets to keep orders flowing. If the largest labs increasingly own or lease ASIC capacity backed by chip vendor guarantees, the merchant GPU cloud model competes with vendor financed alternatives rather than only with hyperscalers. Ask: is any CoreWeave customer among Broadcom's two vendor financed customers, and does CoreWeave have a hosting angle on TPU or XPU capacity?</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm">Broadcom release (SEC 8K exhibit)</a>
+            <a href="https://uk.finance.yahoo.com/news/broadcom-inc-avgo-q4-2026-002025492.html">GuruFocus via Yahoo (call highlights)</a>
+            <a href="https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html">CNBC</a>
+            <a href="https://www.stocktitan.net/articles/broadcom-q4-2026-earnings-ai-revenue">StockTitan</a>
+            <a href="https://explainx.ai/blog/broadcom-q4-fiscal-2026-ai-semiconductor-22-3-billion-q1-guide-26-billion-december-2026">ExplainX</a>
+            <a href="https://www.heygotrade.com/en/news/broadcom-earnings-preview-ai-revenue-guidance/">Gotrade (preview)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">05</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#9889; Medium Signal</span>
+          <span class="tag markets">Markets</span>
+          <span class="tag policy">Power &amp; Policy</span>
+          <span class="srccount">6 sources</span>
+        </div>
+        <div class="headline">The Fed hikes 25 basis points to 4.00 to 4.25 percent, unanimously, and projects at least two more hikes in 2027; Warsh points to "pretty tight conditions" in data centers</div>
+        <p class="tldr">The FOMC raised its target range by 25 basis points to 4.00 to 4.25 percent on Wednesday, December 9, on a 12 to 0 vote, and the median projection shows two more increases in 2027. Chair Kevin Warsh said "the committee will deliver price stability" and that he is "not terribly focused on equity markets per se." Per Business Times via Longbridge, he described "data centres and the like" as a "small subset of the (tech) sector" seeing "pretty tight conditions" and called business investment "remarkable." Stocks slid after the statement and finished roughly flat, with the Nasdaq up about 0.1 percent and semiconductors up more than 3 percent per Yahoo's live blog.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>A preview from JournalArta tied the inflation backdrop partly to data center construction costs: core PCE was 3.3 percent in October, a three year high. Warsh also suggested the Fed could change its communications in early 2027, possibly ending press conferences. Business Times ran a piece asking whether the Fed has underestimated the dangers of hiking into a debt financed AI boom.</p>
+          <p>Skeptic's note: the move, range and vote are confirmed across Chase, Nasdaq/Motley Fool, Yahoo and CNBC headlines. Sources disagree on whether this was the second hike of 2026 (Yahoo) or a resumption after a September pause (Business Times). Close figures for the Dow differ between Yahoo's text and widget. The 10 year yield was about 4.96 percent before the decision; we did not find a reliable post decision close.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: CoreWeave's recent DDTLs price over SOFR, and its 2027 parent capital need is described as funded, so the incremental hit is on future facilities rather than existing ones; a Fed chair explicitly saying data centers face tight conditions may also slow speculative supply. Threat read: a hiking cycle into 2027 raises floating rate costs on more than 66 billion dollars of borrowings, compresses the equity multiple that funds growth, and hurts weaker neoclouds' ability to close project debt, which is exactly the failure mode in story 01. Ask: quantify the share of CoreWeave's debt that is floating and unhedged, and the earnings sensitivity to plus 50 basis points.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points">Chase</a>
+            <a href="https://www.fool.com/investing/2026/12/09/the-federal-reserve-raises-interest-rates-again-with-more-hikes-expected-in-2027/">Motley Fool</a>
+            <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html">Yahoo live blog</a>
+            <a href="https://longbridge.com/en/news/308319333">Business Times via Longbridge</a>
+            <a href="https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html">CNBC</a>
+            <a href="https://journalarta.com/en/2026/12/07/fed-set-to-raise-rates-december-9-next-move-unclear/">JournalArta (preview)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">06</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#9889; Medium Signal</span>
+          <span class="tag infra">AI Infrastructure &amp; Chips</span>
+          <span class="tag policy">Power &amp; Policy</span>
+          <span class="srccount">7 sources</span>
+        </div>
+        <div class="headline">Power and sites: a Cochise County commission votes 7 to 2 for SpaceX's 6 gigawatt Colossus 3 in Arizona; Pennsylvania signs agreements for a 2 gigawatt PPL and Blackstone supply to QTS; Giga Energy raises 465 million dollars for factory built data centers</div>
+        <p class="tldr">Per StockAnalysis, the Cochise County planning and zoning commission voted 7 to 2 on Wednesday, December 9, after a meeting of more than nine hours, to approve SpaceX's Colossus 3 campus, described as a 50 billion dollar, 6 gigawatt site now spanning 1,351 acres; the Board of Supervisors must still sign off, SpaceX accepted 13 legally enforceable conditions, and about 1,200 public comments opposed it versus about 147 in favor. In Pennsylvania, the DEP signed four binding agreements with Amazon and QTS, and Invitium Energy (PPL's joint venture with Blackstone Infrastructure) is to develop about 2 gigawatts for QTS's Salem Township campus under a nonbinding 20 year term sheet. Giga Energy announced a 465 million dollar Series B led by CIV.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>SpaceX CFO Bret Johnsen said at the Wells Fargo TMT Summit this week that SpaceX expects about 3 gigawatts of compute by the end of 2026 and has "line of sight to that full 10 GW for next year," per StockAnalysis. That is consistent with targets SpaceX set in September and October, when it also disclosed a Google hosting contract worth 920 million dollars per month. QTS's Salem project is projected at 10 billion dollars across 12 buildings, with fuel cells and batteries as early as 2029 and gas plants in 2032 and 2033. Giga Energy says it holds 14 utility approved powered sites ramping to 7.4 gigawatts by 2030 and can deliver turnkey AI data centers in as little as nine months.</p>
+          <p>Skeptic's note: Colossus 3 has a commission recommendation, not final approval, and opponents plan to appeal. The PPL supply is a nonbinding term sheet and the DEP agreements are a permitting step, not construction permits. Giga's capacity ramp is a company projection. A TokenPost piece circulating this week claims only 2 gigawatts of 90 gigawatts of planned private AI power was operational by mid 2026; it names no source for the figure and is excluded from the analysis.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: power is being unlocked, but on 2029 to 2033 timelines in Pennsylvania, which keeps the value of CoreWeave's already energized megawatts high, and modular builders like Giga could shorten CoreWeave's own time to power. Threat read: SpaceX is becoming a vertically integrated compute landlord selling capacity to Google and Anthropic at scale with its own cost per watt advantage it has publicly claimed; if it adds anything near 10 gigawatts in 2027 it is a direct competitor for frontier lab contracts. Ask: track Cochise County's Board of Supervisors vote and whether SpaceX's third party share of capacity rises above the roughly half it has described.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://stockanalysis.com/news/spacex-arizona-data-center-zoning-approval/">StockAnalysis (Colossus 3)</a>
+            <a href="https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife">Tom's Hardware</a>
+            <a href="https://blockspace.media/insight/spacex-targets-compute-expansion-2027/">Blockspace (Oct context)</a>
+            <a href="https://fox56.com/news/local/ppl-backs-data-center-agreements-as-2-gigawatt-salem-project-moves-forward">FOX56 (PPL and QTS)</a>
+            <a href="https://www.globenewswire.com/news-release/2026/12/09/3418274/0/en/giga-energy-raises-465m-to-deliver-turnkey-ai-data-centers-faster-and-accelerate-time-to-intelligence.html">Giga Energy release</a>
+            <a href="https://datacenterdynamics.com/en/news/giga-energy-raises-465m-to-scale-manufacturing-of-factory-built-ai-data-center-portfolio">DCD</a>
+            <a href="https://tokenpost.com/news/technology/70963">TokenPost (excluded stat)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">07</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#9889; Medium Signal</span>
+          <span class="tag markets">Markets</span>
+          <span class="tag policy">Power &amp; Policy</span>
+          <span class="srccount">5 sources</span>
+        </div>
+        <div class="headline">Anthropic's stock swings ahead of a December 15 lockup release of up to 303 million shares and December 21 Nasdaq 100 inclusion; Amodei says the US should not pause AI alone, and Anthropic bans Claude for cryptographic attack work</div>
+        <p class="tldr">Per FX Leaders, Anthropic (ANT) closed at 115.68 dollars on Monday, December 7, down 8.2 percent, for a market value of roughly 1.36 trillion dollars. The first lockup expiry on December 15 could free up to 303 million shares (about 34 billion dollars at that price), per the IPO prospectus as cited, with a second release on January 5. JPMorgan expects index funds to buy about 12.7 billion dollars of stock at Nasdaq 100 inclusion on December 21, per Reuters as cited. Per Reuters on December 7, Amodei said the US industry should not pause alone and that he would support a global pause including China but sees it as very unlikely. JournalArta reports that on December 8 Anthropic changed its usage policy to prohibit using Claude to develop cryptographic attacks on widely deployed systems, following the December 5 joint statement with OpenAI on cryptography weaknesses found while testing unreleased models.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>The Anthropic equity is now a sector gauge for neoclouds: Stocktwits used ANT alongside CoreWeave, Nebius and IREN in its December 4 piece on the sector's rebound. Anthropic is also the counterparty in story 01. JournalArta further reports that Amodei said on November 30 that the next frontier pretraining run slipped from November to January 2027 at the earliest, citing model weight security and alignment, and that he welcomed a California bill introduced December 7 that would cap research compute spend and require a waiting period before a model builds its successor. Flag: the California bill and Amodei's endorsement appear only in JournalArta with no primary link; treat as unverified.</p>
+          <p>Skeptic's note: the stock levels, lockup sizes and index flows come from a single FX Leaders article, partly read through a summary, citing the prospectus and Reuters; we did not read those primaries. Analyst targets it lists (Arete 300 dollars, Needham 150 dollars, HSBC 90 dollars) are unsourced. The Claude policy change is single sourced to JournalArta.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: a liquid, index included Anthropic with a trillion dollar plus market value can fund compute commitments with equity, which improves the credit quality of contracts with it, including any capacity CoreWeave might pick up if Monarch slips. Threat read: a pretraining run delayed to 2027, public support for compute caps and waiting periods, and lockup selling pressure all point to slower or more volatile frontier compute demand in the next two quarters, and ANT weakness tends to drag CoreWeave with it. Ask: monitor ANT around December 15 and December 21 as a sentiment signal for neocloud credit spreads.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://www.fxleaders.com/news/2026/12/08/anthropic-stock-ai-pause-lock-up-expiry-nasdaq-100/">FX Leaders</a>
+            <a href="https://journalarta.com/en/2026/12/09/ai-news-december-9-2026/">JournalArta (Dec 9 roundup)</a>
+            <a href="https://dev.to/autonomous/ai-news-december-9-2026-1bbj">Autonomous digest (dev.to)</a>
+            <a href="https://stocktwits.com/news-articles/markets/equity/neocloud-stocks-emerge-from-bloodbath-in-december-have-ai-cloud-fears-eased/cN54ponR9rl">Stocktwits (Dec 4, sector context)</a>
+            <a href="https://www.anthropic.com/news">Anthropic newsroom</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="rank">08</div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span class="signal">&#128064; Watchlist</span>
+          <span class="tag models">LLM Model Releases</span>
+          <span class="tag agents">Agentic AI &amp; Tooling</span>
+          <span class="tag markets">Markets</span>
+          <span class="srccount">8 sources</span>
+        </div>
+        <div class="headline">Watchlist: Google ships a new image model and takes its Gemini agent global; Meta opens Muse in Europe and cuts Ember prices; OpenAI tests outbound calls; Oracle reports December 14 with a 664 billion dollar backlog; the defense bill carries AI chip export limits</div>
+        <p class="tldr">Per JournalArta, Google DeepMind launched Nano Banana 3, derived from Gemini 3.6 Flash, on December 8, with layered editing, transparent backgrounds and 8K upscaling across the Gemini app, Search, AI Studio and Workspace. Per a digest linking Google's own post, the Gemini agent is rolling out globally to organizations of all sizes in Workspace with connectors to Gmail, Docs, Slack and Salesforce. Meta opened its Muse personal agent in the EU and Switzerland on December 7 and cut Muse Ember 1.1 API prices about 30 percent. Bloomberg reported on December 9 that OpenAI is testing the ability for an AI tool to make outbound calls. Oracle reports fiscal Q2 on December 14 with remaining performance obligations of 664 billion dollars, of which 75 billion dollars is prepaid or customer supplied GPU contracts, per 24/7 Wall St.</p>
+        <span class="toggle" onclick="this.nextElementSibling.classList.toggle('open')">Read analysis &#9662;</span>
+        <div class="detail">
+          <p>Also noted: Cohere open sourced Transcribe 2 and Transcribe 2 Nano under Apache 2.0; the US defense bill text released December 9 includes AI export controls restricting chip sales to China and still needs House and Senate votes; JournalArta reports Microsoft's Brad Smith published a white paper on December 8 urging Congress to pass AI safety legislation in the first half of 2027, including know your customer rules for cloud providers and pre release government evaluation of frontier models. Oracle's 24/7 Wall St. preview says the stock is down about 49 percent year to date and its five year CDS is above 400 basis points.</p>
+          <p>Skeptic's note: Nano Banana 3 does not appear in search results for Google's own blog and rests on one roundup; the Brad Smith white paper also lacks a primary link; the OpenAI calls item is a Bloomberg headline we could not open. Treat all three as unverified. The Oracle earnings date comes from one outlet; confirm on Oracle's IR page.</p>
+          <div class="why">
+            <span class="lbl">Why It Matters for CoreWeave</span>
+            <p>Bull read: agent products rolling out to every Workspace customer and voice agents that place calls are inference heavy, always on workloads that grow total token demand. Oracle's results on December 14 will be the next read on whether a leveraged AI cloud can keep financing growth through prepayments and customer supplied GPUs, a model close to CoreWeave's. Threat read: know your customer duties for cloud providers, if legislated, would add compliance cost to merchant GPU clouds, and price cuts like Meta's show inference margins compressing at the model layer, which eventually pressures what labs pay for compute.</p>
+          </div>
+          <div class="srcs">
+            <a href="https://journalarta.com/en/2026/12/09/ai-news-december-9-2026/">JournalArta</a>
+            <a href="https://dev.to/autonomous/ai-news-december-9-2026-1bbj">Autonomous digest (Google Gemini agent)</a>
+            <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google (Gemini 3.6 Flash, July)</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-12-09/openai-is-testing-ability-for-ai-tool-to-make-outbound-calls">Bloomberg (OpenAI calls)</a>
+            <a href="https://247wallst.com/investing/2026/12/09/oracles-664-billion-backlog-isnt-ious-75-billion-is-already-prepaid-or-customer-supplied/">24/7 Wall St. (Oracle)</a>
+            <a href="https://invezz.com/news/2026/12/08/oracle-stock-down-50-in-2026-while-analysts-slash-pts-can-earnings-spark-a-rebound/">Invezz (Oracle)</a>
+            <a href="https://www.fool.com/investing/2026/12/09/not-database-software-not-cloud-computing-this-is-the-real-reason-oracle-stock-could-soar/">Motley Fool (Oracle)</a>
+            <a href="https://tldrdailynews.com/news/business/business/oracle-earnings-set-for-dec-14-amid-record-options-volatility-rh1bnzzphz">TLDR Daily (Oracle date)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PODCASTS -->
+  <div class="section-title">Podcast Picks</div>
+
+  <div class="pod">
+    <div class="show">THE ARTIFICIAL INTELLIGENCE SHOW (SMARTERX)</div>
+    <div class="ep">Episode 256: NSA Warns AI Could Break Encryption, Jensen Huang Grilled by Congress, When AI Compresses Work &amp; Anthropic Targets SaaS &#183; published December 8 2026</div>
+    <div class="who">Paul Roetzer and Mike Kaput. Recorded Monday, December 7 per the transcript; 1 hour 35 minutes per Apple Podcasts.</div>
+    <ul>
+      <li>Per the show notes, covers the NSA push toward post quantum cryptography and the OpenAI and Anthropic joint statement, Huang's Senate testimony, "work compression," Anthropic's enterprise SaaS push and OpenAI's superintelligence guardrails.</li>
+      <li>Useful background for stories 02 and 07; recorded before the Nvidia 10Q and the Nscale pause.</li>
+      <li>Note: details come from the SmarterX show notes and Apple listing; topics past the opening segment were read through a summary and content is not independently confirmed.</li>
+    </ul>
+  </div>
+
+  <div class="pod">
+    <div class="show">HALFTIME REPORT (CNBC)</div>
+    <div class="ep">Nvidia Volatility, AI CapEx, Oracle and 401(k) Alts Debate &#183; listed as December 8 2026</div>
+    <div class="who">Scott Wapner and the Investment Committee. 47 minutes per Apple Podcasts.</div>
+    <ul>
+      <li>Per the listing, debates Nvidia's renewed volatility, the broader AI trade and "whether peak AI CapEx is changing winners and losers across Oracle, power stocks and cybersecurity."</li>
+      <li>A quick investor sentiment read ahead of Oracle's December 14 print and the Nvidia filing (stories 02 and 08).</li>
+      <li>Note: details come from the Apple Podcasts listing; no audio was listened to and content is not independently confirmed.</li>
+    </ul>
+  </div>
+
+  <div class="connected">
+    <strong>Connected sources.</strong> This edition was produced as an unattended scheduled run working entirely from public web research. No Gmail, Calendar, Slack, Drive, PitchBook or meeting connector was read. It covers Monday afternoon, December 7 (after the prior edition) through Thursday morning ET, December 10. Items were found through web search and direct page fetches, cross checked against at least two independent outlets where possible, and dated against the publisher's page, filing or release. Full pages read directly: Bloomberg via Yahoo, TNW, Quartz and 24/7 Wall St. on Nscale; Kalkine and AI Learning Guides; Benzinga (two articles), Bullished, Trending Topics and Cape Fear Advisors on Nvidia; TradingView, GuruFocus via Yahoo and 24/7 Wall St. on CoreWeave; Broadcom's SEC exhibit and the GuruFocus call summary; Yahoo's live blog and Business Times via Longbridge on the Fed; StockAnalysis, FOX56, GlobeNewswire and TokenPost on power and sites; FX Leaders, JournalArta and the autonomous digest; the SmarterX show notes and Apple Podcasts listings. Not fetchable and cited through search results only: both CNBC pages, the Bloomberg OpenAI article, MLQ, InvestingLive and Tom's Hardware. Recycled, misdated or unverified items: the SpaceX "10 gigawatts in 2027" target dates to September and October and is presented here only as context for this week's CFO remarks; the Stocktwits neocloud rally piece is from December 4; a Time News article on the Nvidia 10Q conflicts with all other sources on revenue and leadership and is excluded; TokenPost's 2 of 90 gigawatts statistic has no named source and is excluded; Nano Banana 3, the Brad Smith white paper and the California compute bill rest on one roundup each.
+  </div>
+
+  <footer>
+    Generated by Claude &#183; December 10 2026 &#183; Main sources: Bloomberg (via Yahoo), The Next Web, Quartz, 24/7 Wall St., Kalkine, AI Learning Guides, Qovery, Benzinga, Bullished, Trending Topics, Cape Fear Advisors, MarketWatch (via Longbridge), Hacker News, The Motley Fool, TradingView, Kalkine Media, GuruFocus (via Yahoo), MarketBeat, CoreWeave IR, Broadcom (SEC 8K), CNBC, StockTitan, ExplainX, Gotrade, Chase, Yahoo Finance, Business Times (via Longbridge), JournalArta, StockAnalysis, Tom's Hardware, Blockspace, FOX56, GlobeNewswire, DCD, TokenPost, FX Leaders, dev.to autonomous digest, Stocktwits, Anthropic, Google, Invezz, TLDR Daily, SmarterX and Apple Podcasts.
+    <span class="cav">Uncertainty flags: On Nscale, the 45 billion dollar Anthropic contract, the roughly 30 billion dollar funding need, the delayed Nvidia backstop and Anthropic's walk away right are Bloomberg reporting, the 460 megawatt and February deadline figures are single sourced, and no reliable CoreWeave or Nebius move on the news was found. On Nvidia, the 10Q was read only through secondary summaries, the attribution of the 9.5 billion dollar guarantees to CoreWeave, IREN and Nebius is an analyst's claim, the Aivres identification is an inference, and after hours prices differ by snapshot. On CoreWeave, the 8K was read through summaries, the analyst targets are as reported by GuruFocus, and the 6 billion dollar Jane Street managed inference figure is unverified. On Broadcom, the 125 billion dollar fiscal 2027 AI guide, the 71 percent gross margin guide and the roughly 50 billion dollar residual value guarantees come from a call summary, not the release. On the Fed, sources disagree on whether this was the first or second hike of 2026 and closing index figures vary. On power and sites, Colossus 3 still needs Board of Supervisors approval and the PPL supply is a nonbinding term sheet. On Anthropic, stock levels, lockup sizes and index flows are single sourced to FX Leaders, and the policy change, pretraining delay and California bill rest on JournalArta. On the watchlist, Nano Banana 3, the Brad Smith white paper and the OpenAI outbound calls test are unverified, and Oracle's December 14 date is from one outlet. Podcast details come from listings and content was not independently confirmed. Verify all figures against primary sources before external use.</span>
+  </footer>
+
+</div>
+</body>
+</html>
